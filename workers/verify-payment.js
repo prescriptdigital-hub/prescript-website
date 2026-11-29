@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = ['https://prescriptdigital.com', 'https://www.prescriptd
 const MONTHLY_USD = { Seed: 49, Bloom: 149, Authority: 349, Launch: 199, Build: 499, Scale: 999 }
 const NGN_PER_USD = 1400
 // One-off items sold on private payment pages (src/app/pay/). Exact price only, no billing discounts.
-const FIXED_USD = { 'Server Hosting (1 Year)': 450 }
+const FIXED_USD = { 'Server Hosting (1 Year)': 350 }
 
 function isExpectedAmount(planName, amount, currency) {
   const rate = { USD: 1, NGN: NGN_PER_USD }[currency]

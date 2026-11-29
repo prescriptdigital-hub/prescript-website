@@ -21,7 +21,7 @@ export default function ServerHostingPage() {
           <p className="text-pd-muted leading-relaxed mb-6">
             One year of server hosting from Prescript Digital, as agreed with our team. One payment covers 12 months.
           </p>
-          <PayButton planName="Server Hosting (1 Year)" amountUSD={450} />
+          <PayButton planName="Server Hosting (1 Year)" amountUSD={350} />
           <p className="text-sm text-pd-subtle mt-6">
             Questions before paying? Email hello@prescriptdigital.com.
           </p>
