@@ -52,6 +52,9 @@ export const metadata: Metadata = {
     other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#C24E4E' }],
   },
   manifest: '/site.webmanifest',
+  verification: {
+    other: { 'explee-site-verification': '0181764bd41389ed1be4171d574c4c6d' },
+  },
   openGraph: {
     title: 'Prescript Digital Solutions',
     description: 'We Build, Automate & Deploy AI Into Businesses',
