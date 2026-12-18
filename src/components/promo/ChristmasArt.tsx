@@ -88,22 +88,6 @@ export function ChristmasTree({ className = '' }: { className?: string }) {
   )
 }
 
-// Small Santa hat that sits on top of the logo mark (an overlay; the logo file itself is untouched).
-export function XmasHat({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 52" aria-hidden="true" className={className}>
-      <g className="pd-xmas-hat" style={{ transformOrigin: '30px 44px' }}>
-        <path d="M8 42 Q14 10 38 6 Q54 6 58 26 L50 28 Q46 18 40 20 Q48 30 52 42 Z" className="fill-pd-brick" />
-        <path d="M8 42 Q14 10 38 6 Q30 14 26 42 Z" className="fill-pd-brick-700" opacity="0.35" />
-        <rect x="4" y="38" width="52" height="12" rx="6" className="fill-pd-paper stroke-pd-line" strokeWidth="1" />
-        <g className="pd-xmas-pom" style={{ transformOrigin: '54px 22px' }}>
-          <circle cx="56" cy="30" r="7" className="fill-pd-paper stroke-pd-line" strokeWidth="1" />
-        </g>
-      </g>
-    </svg>
-  )
-}
-
 export function SnowHill({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" className={className}>

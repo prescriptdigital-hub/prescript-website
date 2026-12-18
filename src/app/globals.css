@@ -68,18 +68,8 @@ a {
 .pd-xmas-twinkle { animation: pd-xmas-twinkle 2s ease-in-out infinite; }
 .pd-xmas-star { animation: pd-xmas-star 2.4s ease-in-out infinite; }
 
-/* Logo Santa hat and the scrolling holiday bar */
-@keyframes pd-xmas-hat { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
-@keyframes pd-xmas-pom { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(18deg); } }
-.pd-xmas-hat { animation: pd-xmas-hat 2.8s ease-in-out infinite; }
-.pd-xmas-pom { animation: pd-xmas-pom 1.4s ease-in-out infinite; }
-.pd-marquee { animation: pd-marquee 60s linear infinite; }
-.pd-marquee-mask:hover .pd-marquee { animation-play-state: paused; }
-.pd-marquee-mask { mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
-
 @media (prefers-reduced-motion: reduce) {
-  .pd-xmas-wave, .pd-xmas-nod, .pd-xmas-blink, .pd-xmas-twinkle, .pd-xmas-star, .pd-xmas-hat, .pd-xmas-pom { animation: none; }
-  .pd-marquee { animation-duration: 240s; }
+  .pd-xmas-wave, .pd-xmas-nod, .pd-xmas-blink, .pd-xmas-twinkle, .pd-xmas-star { animation: none; }
 }
 
 @media print {

@@ -7,8 +7,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { clsx } from 'clsx'
 import Button from '@/components/ui/Button'
-import { XmasHat } from '@/components/promo/ChristmasArt'
-import { promoActive } from '@/lib/pricing'
 
 const STUDIO = [
   { n: '01', name: 'Imprint', full: 'Branding & Creative', href: '/services/imprint' },
@@ -105,8 +103,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-pd-paper border-b border-pd-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" aria-label="Prescript Digital home" className="relative flex items-center">
-            {promoActive() && <XmasHat className="pointer-events-none absolute -top-[13px] left-[2px] z-10 w-[24px] -rotate-[18deg] sm:-top-[12px] sm:left-[1px]" />}
+          <Link href="/" aria-label="Prescript Digital home" className="flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/svg/horizontal/prescript-horizontal-dark-on-cream.svg" alt="Prescript Digital" width={178} height={30} className="hidden sm:block h-[30px] w-auto" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
