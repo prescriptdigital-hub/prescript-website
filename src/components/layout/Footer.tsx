@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Instagram, Linkedin, Facebook } from 'lucide-react'
 import { COMPANY_INFO } from '@/lib/constants'
+import { FooterGround, FooterSnow } from '@/components/promo/FooterXmas'
 
 function XIcon({ size = 18 }: { size?: number }) {
   return (
@@ -51,8 +52,9 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-pd-oxblood text-pd-paper">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+    <footer className="relative overflow-hidden bg-pd-oxblood text-pd-paper">
+      <FooterSnow />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
         <div className="grid gap-12 md:grid-cols-[1.2fr_repeat(3,minmax(0,1fr))]">
           <div>
             <Link href="/" aria-label="Prescript Digital home" className="inline-block">
@@ -98,6 +100,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <FooterGround />
     </footer>
   )
 }
