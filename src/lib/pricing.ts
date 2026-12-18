@@ -56,9 +56,26 @@ export const BILLING: Record<Billing, { label: string; months: number; discountP
 // Totals above this are arranged with the team instead of online checkout.
 export const CHECKOUT_LIMIT_USD = 4000
 
+// Seasonal sale: replaces the billing discount when larger. workers/verify-payment.js (PROMO) must match.
+export const PROMO = {
+  name: 'Christmas & New Year',
+  percent: 25,
+  endLabel: '31 January',
+  endsAt: Date.parse('2027-01-31T23:00:00Z'), // midnight in Lagos
+}
+
+export const promoActive = (now = Date.now()) => now < PROMO.endsAt
+
+export function discountPercent(billing: Billing, now = Date.now()): number {
+  return promoActive(now) ? Math.max(PROMO.percent, BILLING[billing].discountPercent) : BILLING[billing].discountPercent
+}
+
+export function fullPriceUSD(priceMonthly: number, billing: Billing): number {
+  return priceMonthly * BILLING[billing].months
+}
+
 export function billingTotalUSD(priceMonthly: number, billing: Billing): number {
-  const { months, discountPercent } = BILLING[billing]
-  return Math.round((priceMonthly * months * (100 - discountPercent)) / 100)
+  return Math.round((fullPriceUSD(priceMonthly, billing) * (100 - discountPercent(billing))) / 100)
 }
 
 export function monthlyEquivalentUSD(priceMonthly: number, billing: Billing): number {

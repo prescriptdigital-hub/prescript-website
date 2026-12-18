@@ -6,7 +6,7 @@ import Button from '@/components/ui/Button'
 import PaymentModal from '@/components/ui/PaymentModal'
 import ServiceTag from '@/components/ui/ServiceTag'
 import type { SubscriptionPlan } from '@/lib/pricing'
-import { BILLING, billingTotalUSD, canCheckout, CURRENCY_RATES, isEnterprise, monthlyEquivalentUSD, type Billing } from '@/lib/pricing'
+import { BILLING, billingTotalUSD, canCheckout, CURRENCY_RATES, isEnterprise, monthlyEquivalentUSD, PROMO, promoActive, type Billing } from '@/lib/pricing'
 
 type ServiceSlug = 'imprint' | 'forge' | 'surge' | 'flow' | 'cortex'
 
@@ -29,6 +29,7 @@ export default function PlanCard({ plan, currency, billing }: PlanCardProps) {
   const bookCall = !contactOnly && plan.name === 'Scale'
   const amountUSD = billingTotalUSD(plan.priceMonthly, billing)
   const amountNGN = amountUSD * CURRENCY_RATES.ngn
+  const onSale = promoActive() && !enterprise
 
   return (
     <>
@@ -48,11 +49,15 @@ export default function PlanCard({ plan, currency, billing }: PlanCardProps) {
           <p className="font-display font-light text-2xl text-pd-ink mb-1">{plan.name}</p>
           <p className="font-sans text-sm text-pd-subtle mb-4 leading-relaxed">{plan.forWhom}</p>
 
+          {onSale && (
+            <p className="inline-block font-mono text-[11px] uppercase tracking-[0.1em] bg-pd-oxblood text-pd-cream px-2 py-1 mb-3">{PROMO.percent}% off · until {PROMO.endLabel}</p>
+          )}
           <div className="flex items-baseline gap-1 mb-1">
             <span className="font-display font-light text-4xl text-pd-brick-700 leading-none">
               {enterprise ? 'Enterprise' : money(monthlyEquivalentUSD(plan.priceMonthly, billing), currency)}
             </span>
             <span className="text-sm font-sans text-pd-subtle">{enterprise ? 'Custom quote' : '/mo'}</span>
+            {onSale && <s className="text-sm font-sans text-pd-subtle ml-1">{money(plan.priceMonthly, currency)}</s>}
           </div>
           {billing !== 'monthly' && !enterprise && (
             <p className="text-xs font-sans text-pd-subtle mb-3">

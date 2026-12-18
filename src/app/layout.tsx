@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Exo_2, IBM_Plex_Sans, JetBrains_Mono } from 'next/font/google'
 import Script from 'next/script'
 import ChatWidget from '@/components/chat/ChatWidget'
+import PromoBar from '@/components/promo/PromoBar'
 import './globals.css'
 
 const exo2 = Exo_2({
@@ -75,6 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${exo2.variable} ${plex.variable} ${jbMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased" suppressHydrationWarning>
+        <PromoBar />
         {children}
 
         {/* Payment SDKs */}

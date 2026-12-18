@@ -10,7 +10,8 @@ import FAQItem from '@/components/ui/FAQItem'
 import PlanCard from '@/components/subscriptions/PlanCard'
 import ComparisonTable from '@/components/subscriptions/ComparisonTable'
 import Button from '@/components/ui/Button'
-import { PERSONAL_PLANS, BUSINESS_PLANS, CURRENCY_RATES, type Billing } from '@/lib/pricing'
+import PromoPanel from '@/components/promo/PromoPanel'
+import { PERSONAL_PLANS, BUSINESS_PLANS, CURRENCY_RATES, monthlyEquivalentUSD, type Billing } from '@/lib/pricing'
 
 const SUBSCRIBER_PERKS = [
   { title: 'WhatsApp Support Line', desc: '24hr response time on all plans.' },
@@ -49,8 +50,9 @@ export default function SubscriptionsPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   const plans = track === 'personal' ? PERSONAL_PLANS : BUSINESS_PLANS
-  const personalStart = PERSONAL_PLANS[0].priceMonthly * CURRENCY_RATES[currency]
-  const businessStart = BUSINESS_PLANS[0].priceMonthly * CURRENCY_RATES[currency]
+  const startUSD = (price: number) => monthlyEquivalentUSD(price, billing)
+  const personalStart = startUSD(PERSONAL_PLANS[0].priceMonthly) * CURRENCY_RATES[currency]
+  const businessStart = startUSD(BUSINESS_PLANS[0].priceMonthly) * CURRENCY_RATES[currency]
 
   return (
     <>
@@ -71,6 +73,8 @@ export default function SubscriptionsPage() {
           </div>
         </div>
 
+        <PromoPanel />
+
         {/* Track selector */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
           <button
@@ -87,7 +91,7 @@ export default function SubscriptionsPage() {
               For creators, coaches, consultants, and solo professionals building a personal brand.
             </p>
             <p className="font-display font-normal text-pd-brick-700 text-sm">
-              From {currency === 'ngn' ? `₦${personalStart.toLocaleString()}` : `$${PERSONAL_PLANS[0].priceMonthly}`}/mo
+              From {currency === 'ngn' ? `₦${personalStart.toLocaleString()}` : `$${startUSD(PERSONAL_PLANS[0].priceMonthly)}`}/mo
             </p>
             <p className="text-xs font-sans text-pd-subtle mt-0.5">3 plans</p>
           </button>
@@ -106,7 +110,7 @@ export default function SubscriptionsPage() {
               For registered businesses, startups, and SMEs that need a full digital team.
             </p>
             <p className="font-display font-normal text-pd-brick-700 text-sm">
-              From {currency === 'ngn' ? `₦${businessStart.toLocaleString()}` : `$${BUSINESS_PLANS[0].priceMonthly}`}/mo
+              From {currency === 'ngn' ? `₦${businessStart.toLocaleString()}` : `$${startUSD(BUSINESS_PLANS[0].priceMonthly)}`}/mo
             </p>
             <p className="text-xs font-sans text-pd-subtle mt-0.5">4 plans</p>
           </button>

@@ -1,7 +1,7 @@
 'use client'
 
 import { clsx } from 'clsx'
-import { BILLING, type Billing } from '@/lib/pricing'
+import { BILLING, discountPercent, promoActive, type Billing } from '@/lib/pricing'
 
 interface BillingToggleProps {
   value: Billing
@@ -27,8 +27,8 @@ export default function BillingToggle({ value, onChange }: BillingToggleProps) {
           </button>
         ))}
       </div>
-      {BILLING[value].discountPercent > 0 && (
-        <span className="text-xs font-sans font-medium text-pd-brick-700 bg-pd-surface-2 px-2 py-0.5">Save {BILLING[value].discountPercent}%</span>
+      {discountPercent(value) > 0 && (
+        <span className="text-xs font-sans font-medium text-pd-brick-700 bg-pd-surface-2 px-2 py-0.5">Save {discountPercent(value)}%{promoActive() ? ' · holiday sale' : ''}</span>
       )}
     </div>
   )

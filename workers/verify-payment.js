@@ -14,6 +14,8 @@ const MONTHLY_USD = { Seed: 49, Bloom: 149, Authority: 349, Launch: 199, Build: 
 const NGN_PER_USD = 1400
 // One-off items sold on private payment pages (src/app/pay/). Exact price only, no billing discounts.
 const FIXED_USD = { 'Server Hosting (1 Year)': 350 }
+// Holiday sale, matches PROMO in src/lib/pricing.ts. A day's grace covers payments verified just after midnight.
+const PROMO = { percent: 25, acceptUntil: Date.parse('2027-02-01T23:00:00Z') }
 
 function isExpectedAmount(planName, amount, currency) {
   const rate = { USD: 1, NGN: NGN_PER_USD }[currency]
@@ -21,7 +23,12 @@ function isExpectedAmount(planName, amount, currency) {
   if (FIXED_USD[planName]) return Math.abs(FIXED_USD[planName] * rate - Number(amount)) < 0.01
   // Flutterwave transactions may lack a plan name; then any exact plan price is accepted.
   const prices = planName ? [MONTHLY_USD[planName]] : Object.values(MONTHLY_USD)
-  return prices.some(p => p && [p, Math.round(p * 3 * 95 / 100), Math.round(p * 12 * 85 / 100)].map(v => v * rate).some(v => Math.abs(v - Number(amount)) < 0.01))
+  const totals = (p) => {
+    const regular = [p, Math.round(p * 3 * 95 / 100), Math.round(p * 12 * 85 / 100)]
+    const sale = Date.now() < PROMO.acceptUntil ? [1, 3, 12].map(m => Math.round(p * m * (100 - PROMO.percent) / 100)) : []
+    return [...regular, ...sale]
+  }
+  return prices.some(p => p && totals(p).map(v => v * rate).some(v => Math.abs(v - Number(amount)) < 0.01))
 }
 
 const BILLING_EMAIL = 'billing@prescriptdigital.com'

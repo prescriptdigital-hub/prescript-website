@@ -55,6 +55,21 @@ a {
   to { transform: translateX(-50%); }
 }
 
+@keyframes pd-snowfall {
+  from { transform: translate(0, -10px); }
+  to { transform: translate(var(--pd-drift, 0), var(--pd-fall, 420px)); }
+}
+
+.pd-snow > span {
+  animation-name: pd-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-snow > span { animation: none; top: auto; bottom: 30%; }
+}
+
 @media print {
   .no-print { display: none !important; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
