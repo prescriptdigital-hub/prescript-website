@@ -43,6 +43,12 @@ const config: Config = {
           success: '#1F7A4F',
           'success-bg': '#E0F2E8',
           info: '#2F5FC4',
+          // Seasonal only (Christmas scene, src/components/promo). Remove with the sale.
+          'xmas-green': '#1F5C3A',
+          'xmas-green-dark': '#164530',
+          'xmas-skin': '#7A4A32',
+          'xmas-sack': '#8A6A45',
+          'xmas-wood': '#5A3A24',
         },
       },
       fontFamily: {

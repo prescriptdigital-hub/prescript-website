@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { PROMO, promoActive } from '@/lib/pricing'
-import Snow from './Snow'
+import SnowCanvas from './SnowCanvas'
 
 const HIDDEN = ['/admin', '/company-profile', '/track', '/onboarding', '/pay']
 
@@ -13,7 +13,7 @@ export default function PromoBar() {
 
   return (
     <div className="no-print relative overflow-hidden bg-pd-oxblood">
-      <Snow count={30} fall={70} />
+      <SnowCanvas density={0.8} />
       <Link
         href="/subscriptions/"
         className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-sm text-white hover:text-pd-cream"

@@ -57,6 +57,7 @@ export default function SubscriptionsPage() {
   return (
     <>
       <Navbar />
+      <PromoPanel />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="mb-10">
@@ -72,8 +73,6 @@ export default function SubscriptionsPage() {
             <CurrencyToggle value={currency} onChange={setCurrency} />
           </div>
         </div>
-
-        <PromoPanel />
 
         {/* Track selector */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">

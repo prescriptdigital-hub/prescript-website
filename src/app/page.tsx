@@ -15,12 +15,14 @@ import WorkTeaser from '@/components/home/WorkTeaser'
 import Testimonials from '@/components/home/Testimonials'
 import ContactCTA from '@/components/home/ContactCTA'
 import Reveal from '@/components/ui/Reveal'
+import PromoPanel from '@/components/promo/PromoPanel'
 
 export default function HomePage() {
   return (
     <>
       <Navbar />
       <main>
+        <PromoPanel withButton />
         <Hero />
         <CapabilityMarquee />
         <Reveal><StatsBar /></Reveal>
